@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: creator-cards-api
+    runtime: node
+    buildCommand: npm install --ignore-scripts
+    startCommand: node bootstrap.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: PINO_LOG_LEVEL
+        value: info
