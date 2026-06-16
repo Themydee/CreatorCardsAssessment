@@ -140,8 +140,8 @@ async function createCreatorCard(serviceData, options = {}) {
     // Handle slug
     let slug;
     if (data.slug) {
-      // Check uniqueness of provided slug
-      const existing = await CreatorCardRepository.findOne({ query: { slug: data.slug, deleted: null } });
+      // Check uniqueness of provided slug globally (since Mongoose index is unique)
+      const existing = await CreatorCardRepository.findOne({ query: { slug: data.slug } });
       if (existing) {
         throwAppError(CreatorCardMessages.SLUG_TAKEN, 'SL02');
       }
@@ -155,21 +155,21 @@ async function createCreatorCard(serviceData, options = {}) {
         while (!isUnique) {
           const suffix = randomBytes(6);
           candidate = `${baseSlug}-${suffix}`;
-          const existing = await CreatorCardRepository.findOne({ query: { slug: candidate, deleted: null } });
+          const existing = await CreatorCardRepository.findOne({ query: { slug: candidate } });
           if (!existing) {
             isUnique = true;
           }
         }
         slug = candidate;
       } else {
-        const existing = await CreatorCardRepository.findOne({ query: { slug: baseSlug, deleted: null } });
+        const existing = await CreatorCardRepository.findOne({ query: { slug: baseSlug } });
         if (existing) {
           let isUnique = false;
           let candidate;
           while (!isUnique) {
             const suffix = randomBytes(6);
             candidate = `${baseSlug}-${suffix}`;
-            const existingSuffixed = await CreatorCardRepository.findOne({ query: { slug: candidate, deleted: null } });
+            const existingSuffixed = await CreatorCardRepository.findOne({ query: { slug: candidate } });
             if (!existingSuffixed) {
               isUnique = true;
             }
